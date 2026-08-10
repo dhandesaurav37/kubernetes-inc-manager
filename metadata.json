@@ -1,0 +1,6 @@
+{
+  "name": "SkyOps",
+  "description": "Self-hosted Kubernetes operations platform and real-time incident detection engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

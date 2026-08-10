@@ -1,0 +1,28 @@
+agent:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: skyops/agent
+    tag: latest
+    pullPolicy: IfNotPresent
+  serverUrl: "http://skyops-server.skyops-system.svc.cluster.local:3000"
+  agentToken: "skyops_token_default"
+  syncInterval: 10
+  resources:
+    limits:
+      cpu: 100m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+
+server:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: skyops/server
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 3000

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skyops-agent
+  namespace: skyops-system
+  labels:
+    app: skyops-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: skyops-agent
+  template:
+    metadata:
+      labels:
+        app: skyops-agent
+    spec:
+      serviceAccountName: skyops-agent
+      containers:
+        - name: agent
+          image: skyops/agent:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SKYOPS_SERVER_URL
+              value: "http://skyops-server.skyops-system.svc.cluster.local:3000"
+            - name: SKYOPS_AGENT_TOKEN
+              value: "skyops_token_default"
+            - name: SYNC_INTERVAL
+              value: "10"
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
