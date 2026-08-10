@@ -323,7 +323,10 @@ metadata:
   name: skyops-agent-role
 rules:
   - apiGroups: [""]
-    resources: ["nodes", "namespaces", "pods", "services", "events"]
+    resources: ["nodes", "namespaces", "pods", "services", "endpoints", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
     verbs: ["get", "list", "watch"]
   - apiGroups: ["apps"]
     resources: ["deployments", "replicasets", "daemonsets", "statefulsets"]
